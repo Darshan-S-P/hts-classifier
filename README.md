@@ -60,7 +60,7 @@ The app runs on Vercel, the database on Supabase, updates as a GitHub workflow.
 1. **Supabase**: create a project in East US (North Virginia), next to the app. Copy the *Session pooler* address from Connect and put the password in it.
 2. **GitHub**, Settings > Secrets and variables > Actions: add `DATABASE_URL` (that address) and `LLM_API_KEY` (the Gemini key).
 3. **GitHub**, Actions > Load the database > Run workflow. It restores `hts_db.dump` from the release tagged `database` (upload the file there first), only into an empty database, and closes the tables to Supabase's public API.
-4. **Vercel**: import this repository. Add `DATABASE_URL`, `LLM_API_KEY`, `APP_PASSWORD` and `UPDATE_PASSWORD`, then deploy. Use long passwords: nothing limits the number of guesses.
+4. **Vercel**: import this repository. Add `DATABASE_URL`, `LLM_API_KEY`, `APP_PASSWORD` and `UPDATE_PASSWORD`, then deploy. Use long passwords. After 10 wrong passwords in 15 minutes an address has to wait (`api/routers/login.py`).
 
 Every push to `main` is then deployed.
 
