@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTS code and duty</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar"><div>
+  <h1>HTS code and duty</h1>
+  <nav><a href="#tool" aria-current="page">Classify an item</a><a href="/api/hts/update">Schedule versions</a></nav>
+  <p id="schedule"></p>
+</div></header>
+<section class="voyage" id="voyage"><div class="scene">
+  <canvas id="sea" aria-hidden="true"></canvas><canvas id="cargo" aria-hidden="true"></canvas>
+  <div class="act first">
+    <h2>From product <b>to duty.</b></h2>
+    <p>Describe what you import. Get its US tariff code, the legal notes behind it and the duty from any country.</p>
+    <a class="button" href="#tool">Classify an item</a>
+  </div>
+  <div class="act">
+    <h2>Say what is in the box.</h2>
+    <p class="fact" id="product"></p>
+    <p><span id="ruling"></span> <span id="counts"></span></p>
+  </div>
+  <div class="act">
+    <h2>One code is left.</h2>
+    <ol id="levels" class="levels"></ol>
+    <p id="notes"></p>
+  </div>
+  <div class="act">
+    <h2 id="due"></h2>
+    <ul id="parts" class="parts"></ul>
+    <p>The duty of today, before other fees. Now try it with your own item.</p>
+  </div>
+  <div id="load" class="load" aria-hidden="true"></div>
+  <button type="button" id="pause">Pause</button>
+</div></section>
+<main id="tool">
+<h2 id="headline" class="headline">Describe the item.</h2>
+<ol id="steps" class="steps"><li class="now">Describe</li><li>Choose</li><li>Code</li><li>Duty</li></ol>
+<div class="work">
+<form id="form" class="window">
+  <div class="cap"><h3>Item</h3></div>
+  <div class="in">
+  <label>What is the item? <span class="soft">Say what it is, what it is made of and what it is for.</span>
+    <textarea id="item" required maxlength="1500"></textarea></label>
+  <label>Country of origin <input id="country" list="countries" required autocomplete="off"></label>
+  <label>Customs value in USD <span class="soft">(optional)</span> <input id="value" type="number" min="0" step="any" inputmode="decimal"></label>
+  <label class="check"><input type="checkbox" id="claim"> The goods qualify for a trade agreement or trade program and I will claim it</label>
+  <button class="main" id="go">Find the code</button>
+  </div>
+</form>
+<datalist id="countries"></datalist>
+<div class="window">
+  <div class="cap"><h3>Result</h3><span id="chip" class="chip">Waiting for an item</span></div>
+  <div class="in">
+  <section id="empty" class="panel empty">
+    <h2>The code and its duty appear here</h2>
+    <ul class="soft">
+      <li>If your description fits more than one code, you choose between them.</li>
+      <li>The duty lists the normal rate and every extra duty for the country of origin, each with its heading.</li>
+      <li>With a customs value you also get the amount in dollars.</li>
+    </ul>
+  </section>
+  <section id="code" class="panel" tabindex="-1" hidden></section>
+  <div id="message" role="status" hidden></div>
+  <section id="duty" class="panel" hidden></section>
+  </div>
+</div>
+</div>
+</main>
+<script src="/opening.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const bullets = (items, cls) => { const ul = el('ul', null, cls); items.forEach(i => ul.append(el('li', i))); return ul; };
+const icon = name => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'icon'); s.setAttribute('aria-hidden', 'true');
+  p.setAttribute('d', { warn: 'M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.7v.1', info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 8v5m0-8.3v.1', next: 'm9 5 7 7-7 7', copy: 'M9 9h11v11H9zM5 15H4V4h11v1' }[name]);
+  s.append(p); return s;
+};
+const note = (kind, ...content) => { const n = el('div', null, 'note ' + kind), d = el('div'); d.append(...content); n.append(icon(kind ? 'warn' : 'info'), d); return n; };
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2 });
+// The headline, the state on the result window and the progress: a class for each step.
+const stage = (headline, state, kind, ...steps) => {
+  if (headline) $('headline').textContent = headline;
+  $('chip').textContent = state; $('chip').className = 'chip ' + kind;
+  steps.forEach((s, i) => { $('steps').children[i].className = s; });
+};
+let run = 0, final = '';
+
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch('/api/hts/' + path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  } catch { throw Error('The service did not answer. Check your connection and try again.'); }
+  const data = await r.json().catch(() => null);
+  if (r.ok && data) return data;
+  throw Error(typeof data?.detail === 'string' ? data.detail : r.status === 422 ? 'Please check what you entered.' : `The service failed (${r.status}). Try again.`);
+}
+
+// Shows progress and errors. An answer to an older question is dropped.
+async function work(text, action) {
+  const mine = ++run;
+  stage('', 'Working', 'wait');
+  const wait = el('div', null, 'panel wait-lines');
+  wait.append(el('p', text), el('i'), el('i'), el('i'));
+  $('message').replaceChildren(wait);
+  $('message').hidden = false; $('empty').hidden = true;
+  $('go').disabled = true;
+  try {
+    const show = await action();
+    if (mine === run) { $('message').hidden = true; show(); }
+  } catch (e) {
+    if (mine === run) { stage('That did not work.', 'Failed', 'bad'); $('message').replaceChildren(note('bad', e.message)); }
+  }
+  if (mine === run) $('go').disabled = false;
+}
+
+const classify = text => work('Reading the schedule. This takes up to a minute…', async () => {
+  $('code').hidden = $('duty').hidden = true;
+  final = '';
+  stage('Reading the schedule.', 'Working', 'wait', 'done', 'now', '', '');
+  const r = await api('classify_and_suggest', { message: text });
+  return () => r.final_code ? found(r.final_code, r.description, r) : ask(r);
+});
+
+const choose = code => work('Looking up the lines below…', async () => {
+  const r = await api('build_question', { parent_code: code });
+  return () => r.is_final ? found(r.final_code, r.description, {}) : ask(r);
+});
+
+function others(r, box) {
+  if (r.ruling) box.append(el('p', `Closest customs ruling under this heading: ${r.ruling}.`, 'soft'));
+  if (r.alternative_heading) box.append(el('p', `Second choice was heading ${r.alternative_heading}.`, 'soft'));
+}
+
+function ask(r) {
+  const box = $('code'), options = r.options || [];
+  stage(options.length ? 'One detail decides the code.' : 'The description needs more detail.', 'Needs your answer', 'ask', 'done', 'ask', '', '');
+  box.replaceChildren(el('h2', r.question));
+  if (r.reasoning) box.append(el('p', r.reasoning, 'soft'));
+  if (r.notes?.length) box.append(legal(r));
+  if (r.assumed) box.append(assumed(r));
+  if (options[0]?.shared) box.append(note('', `All of these are: ${options[0].shared}. If that is wrong, correct the description and search again.`));
+  // lines that several options share are written once, as a title above them
+  const groups = new Map([['', box]]);
+  // a long list is asked one line at a time
+  const steps = options.length > 5 ? [...new Set(options.map(o => o.path[0]))] : [];
+  if (steps.length > 1 && steps.length < options.length) steps.forEach(line => {
+    const under = options.filter(o => o.path[0] === line), b = option(line, '', under.some(o => o.code === r.suggested_code));
+    b.onclick = () => under.length === 1 ? choose(under[0].code) : ask({ question: 'Which of these describes the item?', suggested_code: r.suggested_code, back: r,
+      options: under.map(o => ({ ...o, path: o.path.slice(1), shared: [o.shared, line.startsWith('None of the above') ? '' : line].filter(Boolean).join(' › ') })) });
+    box.append(b);
+  });
+  else options.forEach(o => {
+    let key = '', into = box;
+    o.path.slice(0, -1).forEach(line => {
+      key += '\n' + line;
+      if (!groups.has(key)) {
+        const g = el('div', null, 'group');
+        g.append(el('p', line));
+        into.append(g);
+        groups.set(key, g);
+      }
+      into = groups.get(key);
+    });
+    const b = option(o.path.at(-1), o.code + (o.detail ? ` · ${o.detail}` : ''), o.code === r.suggested_code);
+    b.onclick = () => choose(o.code);
+    into.append(b);
+  });
+  box.append(el('p', options.length ? 'Not sure? Add the missing detail to the description and search again.' : 'Add the details to the description and search again.', 'soft'));
+  others(r, box);
+  if (r.back) { const b = el('button', 'Back'); b.type = 'button'; b.onclick = () => ask(r.back); box.append(b); }
+  $('duty').hidden = true;
+  box.hidden = false;
+  box.focus();
+}
+
+const assumed = r => note('warn', `Not in your description, so assumed: ${r.assumed.replace(/\.$/, '')}. If that is wrong, add the detail and search again.`);
+
+const legal = r => {
+  const d = el('details'), ul = el('ul');
+  r.notes.forEach(n => { const li = el('li'); li.append(el('b', n.name), `: ${n.text}`); ul.append(li); });
+  d.append(el('summary', `Legal notes used (${r.notes.length})`), ul);
+  return d;
+};
+
+function option(text, code, likely) {
+  const b = el('button', null, 'option' + (likely ? ' likely' : '')), t = el('span');
+  b.type = 'button';
+  t.append(el('b', text));
+  if (likely) t.append(el('span', 'Most likely', 'pill'));
+  if (code) t.append(el('span', code, 'soft'));
+  b.append(t, icon('next'));
+  return b;
+}
+
+function found(code, description, r) {
+  const box = $('code');
+  final = code;
+  stage('The code is found.', 'Code found', 'good', 'done', 'done', 'done', 'now');
+  const line = el('div', null, 'answer'), copy = el('button');
+  copy.type = 'button';
+  copy.append(icon('copy'), el('span', 'Copy'));
+  copy.onclick = () => navigator.clipboard.writeText(code).then(() => { copy.lastChild.textContent = 'Copied'; }, () => { copy.lastChild.textContent = 'Could not copy'; });
+  line.append(el('p', code, 'code'), copy);
+  box.replaceChildren(el('h2', 'HTS code'), line, el('p', description));
+  if (r.assumed) box.append(assumed(r));
+  if (r.reasoning) box.append(el('p', r.reasoning, 'soft'));
+  if (r.notes?.length) box.append(legal(r));
+  others(r, box);
+  box.hidden = false;
+  box.focus();
+  duty({});
+}
+
+const duty = quantities => work('Calculating the duty…', async () => {
+  $('duty').hidden = true;
+  const value = $('value').value;
+  const d = await api('get_final_duty', { hts_code: final, country: $('country').value, claim_preference: $('claim').checked,
+    customs_value: value === '' ? null : value, quantities });
+  return () => showDuty(d, quantities);
+});
+
+// rows of [text, small text, rate, amount]; a number column is left out when no row has it
+function table(caption, heads, rows, foot) {
+  const t = el('table'), used = heads.map((_, i) => i < 1 || rows.some(r => r[i + 1] != null));
+  const line = (cells, tag) => { const tr = el('tr'); cells.forEach((c, i) => { if (used[i]) { const e = el(tag, null, i ? 'num' + (String(c).length > 24 ? ' long' : '') : ''); e.append(c ?? ''); tr.append(e); } }); return tr; };
+  const head = el('thead'), body = el('tbody');
+  head.append(line(heads, 'th'));
+  rows.forEach(([text, small, ...numbers]) => { const s = el('span', text); if (small) s.append(el('span', small, 'soft')); body.append(line([s, ...numbers], 'td')); });
+  t.append(el('caption', caption), head, body);
+  if (foot) { const f = el('tfoot'); f.append(line(foot, 'td')); t.append(f); }
+  return t;
+}
+
+function showDuty(d, given) {
+  const open = d.missing_inputs.length > 0;
+  stage('Here are the code and the duty.', open ? 'Amount needs more data' : 'Done', open ? 'wait' : 'good', 'done', 'done', 'done', 'done');
+  const box = $('duty'), total = el('p', null, 'total'), whole = d.duty_rate_num != null;
+  if (d.duty_amount != null) total.append(el('b', money(d.duty_amount)));
+  total.append(el('b', whole ? `${d.duty_rate_num}%` : d.duty_rate, whole ? '' : 'long'));
+  box.replaceChildren(el('h2', `Duty from ${d.country}`), total);
+  if (d.chapter99.length) box.append(table('How the rate is made up', ['Duty', 'Rate'], [
+    [d.program === 'MFN' ? 'Normal rate (MFN)' : d.program, '', d.base_rate],
+    ...d.chapter99.map(x => [x.description, x.code, x.how === 'add' ? `+ ${x.rate}%` : `at least ${x.rate}% in total`]),
+  ], whole && ['Total', `${d.duty_rate_num}%`]));
+  else if (d.program !== 'MFN') box.append(el('p', d.program, 'soft'));
+  if (d.section_232.length) box.append(table(d.section_232_in_total ? 'The total above uses the normal Section 232 rate. It is different if one of these is true:'
+    : 'Section 232 is not in the total above. If the goods are one of these, this total replaces it:', ['If this is true', 'Rate', 'Duty'],
+    d.section_232.map(x => [x.needs, x.percent == null ? x.code : `${x.code}: ${x.label}`, x.percent == null ? x.label : `${x.percent}%`, x.duty_amount == null ? null : money(x.duty_amount)])));
+  const units = [...new Set([...Object.keys(given), ...d.missing_inputs.filter(m => m !== 'customs_value')])];
+  if (d.missing_inputs.includes('customs_value')) box.append(note('', 'For the amount in dollars, enter the customs value.'));
+  if (units.length) {
+    const form = el('form');
+    units.forEach(u => {
+      const label = el('label', `Quantity in ${u}`), input = el('input');
+      Object.assign(input, { type: 'number', min: 0, step: 'any', required: true, name: u, value: given[u] ?? '' });
+      label.append(input); form.append(label);
+    });
+    form.append(el('button', 'Calculate the amount'));
+    form.onsubmit = e => { e.preventDefault(); duty(Object.fromEntries(new FormData(form))); };
+    box.append(form);
+  }
+  if (d.warnings.length) box.append(note('warn', el('b', 'Check before you rely on this'), bullets(d.warnings)));
+  const fine = el('div', null, 'fine');
+  fine.append(el('p', 'Not included:'), bullets(d.not_included), el('p', `Rates: ${d.schedule}.`));
+  box.append(fine);
+  box.hidden = false;
+}
+
+$('form').onsubmit = e => { e.preventDefault(); classify($('item').value); };
+['country', 'value', 'claim'].forEach(id => $(id).onchange = () => { if (final && $('country').value) duty({}); });
+api('examples').then(opening).catch(() => document.getElementById('voyage').classList.add('short')); // the tool below works without it
+
+api('get_countries').then(r => {
+  $('schedule').textContent = r.schedule;
+  $('countries').replaceChildren(...r.countries.map(c => { const o = el('option'); o.value = c; return o; }));
+}).catch(e => { $('message').hidden = false; $('message').replaceChildren(note('bad', e.message)); });
+</script>
+</body>
+</html>

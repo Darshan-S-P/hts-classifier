@@ -1,0 +1,31 @@
+name: Load the database
+# Once, into an empty database: restores hts_db.dump from the release "database".
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: database
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Stop when there is data already
+        run: |
+          test -n "$DATABASE_URL" || { echo "::error::Add the repository secret DATABASE_URL first."; exit 1; }
+          found=$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select to_regclass('public.document')")
+          test -z "$found" || { echo "::error::This database has the tables already. Nothing was changed."; exit 1; }
+      - run: gh release download database --repo "$GITHUB_REPOSITORY" --pattern hts_db.dump
+      - name: Restore it, all or nothing
+        run: |
+          # this index needs more memory than Supabase's free plan gives, and the app does not use it
+          pg_restore -l hts_db.dump | grep -v idx_feedback_embedding > contents.txt
+          pg_restore --single-transaction --exit-on-error --no-owner --no-privileges --no-comments -L contents.txt -d "$DATABASE_URL" hts_db.dump
+      - name: Close the tables to Supabase's public API
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "do \$\$ declare t text; begin
+            for t in select tablename from pg_tables where schemaname = 'public' loop
+              execute format('alter table public.%I enable row level security', t); end loop; end \$\$"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "select count(*) as codes, count(embedding) as searchable from node"

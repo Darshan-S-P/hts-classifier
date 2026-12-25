@@ -1,0 +1,292 @@
+"id","country","gen3c_3a","gen3c_2a","gen3c_numeric","iso_3a","iso_2a","iso_3166_2","un_numeric","full_country_name","flag_code_hex","currency_id"
+1,"AFGHANISTAN","AFG","AF","004","AFG","AF","","004","Islamic Republic of Afghanistan","🇦🇫",101
+2,"AKROTIRI","XQZ","QZ","900","","","","","Akrotiri","🇬🇧",146
+3,"DHEKELIA","XXD","XD","907","","","","","Dhekelia","🇬🇧",146
+4,"ÅLAND ISLANDS","","","","ALA","AX","","248","","🇦🇽",146
+5,"ALBANIA","ALB","AL","008","ALB","AL","","008","Republic of Albania","🇦🇱",102
+6,"ALGERIA","DZA","DZ","012","DZA","DZ","","012","People’s Democratic Republic of Algeria","🇩🇿",103
+7,"AMERICAN SAMOA","ASM","AS","016","ASM","AS","","016","Territory of American Samoa","🇦🇸",247
+8,"ANDORRA","AND","AD","020","AND","AD","","020","Principality of Andorra","🇦🇩",146
+9,"ANGOLA","AGO","AO","024","AGO","AO","","024","Republic of Angola","🇦🇴",104
+10,"ANGUILLA","AIA","AI","660","AIA","AI","","660","Anguilla","🇦🇮",142
+11,"ANTARCTICA","ATA","AQ","010","ATA","AQ","","010","Antarctica","🇦🇶",105
+12,"ANTIGUA AND BARBUDA","ATG","AG","028","ATG","AG","","028","Antigua and Barbuda","🇦🇬",142
+13,"ARGENTINA","ARG","AR","032","ARG","AR","","032","Argentine Republic","🇦🇷",106
+14,"ARMENIA","ARM","AM","051","ARM","AM","","051","Republic of Armenia","🇦🇲",107
+15,"ARUBA","ABW","AW","533","ABW","AW","","533","Aruba","🇦🇼",108
+16,"ASHMORE AND CARTIER ISLANDS","XAC","XA","902","AUS","AU","","036","Territory of Ashmore and Cartier Islands","🇦🇺",109
+17,"AUSTRALIA","AUS","AU","036","AUS","AU","","036","Commonwealth of Australia","🇦🇺",109
+18,"AUSTRIA","AUT","AT","040","AUT","AT","","040","Republic of Austria","🇦🇹",146
+19,"AZERBAIJAN","AZE","AZ","031","AZE","AZ","","031","Republic of Azerbaijan","🇦🇿",110
+20,"BAHAMAS, THE","BHS","BS","044","BHS","BS","","044","Commonwealth of The Bahamas","🇧🇸",111
+21,"BAHRAIN","BHR","BH","048","BHR","BH","","048","Kingdom of Bahrain","🇧🇭",112
+22,"BAKER ISLAND","XBK","XB","903","UMI","UM","UM-81","581","Baker Island","🇺🇸",247
+23,"BANGLADESH","BGD","BD","050","BGD","BD","","050","People’s Republic of Bangladesh","🇧🇩",113
+24,"BARBADOS","BRB","BB","052","BRB","BB","","052","Barbados","🇧🇧",114
+25,"BASSAS DA INDIA","XBI","QS","904","ATF","TF","","260","Bassas da India","",146
+26,"BELARUS","BLR","BY","112","BLR","BY","","112","Republic of Belarus","🇧🇾",115
+27,"BELGIUM","BEL","BE","056","BEL","BE","","056","Kingdom of Belgium","🇧🇪",146
+28,"BELIZE","BLZ","BZ","084","BLZ","BZ","","084","Belize","🇧🇿",116
+29,"BENIN","BEN","BJ","204","BEN","BJ","","204","Republic of Benin","🇧🇯",253
+30,"BERMUDA","BMU","BM","060","BMU","BM","","060","Bermuda","🇧🇲",117
+31,"BHUTAN","BTN","BT","064","BTN","BT","","064","Kingdom of Bhutan","🇧🇹",118
+32,"BOLIVIA","BOL","BO","068","BOL","BO","","068","Plurinational State of Bolivia","🇧🇴",119
+33,"BONAIRE, SINT EUSTATIUS, AND SABA","BES","BQ","535","BES","BQ","","535","Bonaire, Sint Eustatius, and Saba","🇧🇶",247
+34,"BOSNIA AND HERZEGOVINA","BIH","BA","070","BIH","BA","","070","Bosnia and Herzegovina","🇧🇦",120
+35,"BOTSWANA","BWA","BW","072","BWA","BW","","072","Republic of Botswana","🇧🇼",121
+36,"BOUVET ISLAND","BVT","BV","074","BVT","BV","","074","Bouvet Island","🇧🇻",203
+37,"BRAZIL","BRA","BR","076","BRA","BR","","076","Federative Republic of Brazil","🇧🇷",122
+38,"BRITISH INDIAN OCEAN TERRITORY","IOT","IO","086","IOT","IO","","086","British Indian Ocean Territory","🇮🇴",247
+39,"BRUNEI","BRN","BN","096","BRN","BN","","096","Brunei Darussalam","🇧🇳",123
+40,"BULGARIA","BGR","BG","100","BGR","BG","","100","Republic of Bulgaria","🇧🇬",146
+41,"BURKINA FASO","BFA","BF","854","BFA","BF","","854","Burkina Faso","🇧🇫",253
+42,"BURMA","MMR","MM","104","MMR","MM","","104","Union of Burma","🇲🇲",194
+43,"BURUNDI","BDI","BI","108","BDI","BI","","108","Republic of Burundi","🇧🇮",124
+44,"CABO VERDE","CPV","CV","132","CPV","CV","","132","Republic of Cabo Verde","🇨🇻",125
+45,"CAMBODIA","KHM","KH","116","KHM","KH","","116","Kingdom of Cambodia","🇰🇭",126
+46,"CAMEROON","CMR","CM","120","CMR","CM","","120","Republic of Cameroon","🇨🇲",129
+47,"CANADA","CAN","CA","124","CAN","CA","","124","Canada","🇨🇦",127
+48,"CANARY ISLANDS","","","","","IC","ES-CN","","","🇮🇨",146
+49,"CARIBBEAN NETHERLANDS","","","","BES","BQ","","535","","🇧🇶",247
+50,"CAYMAN ISLANDS","CYM","KY","136","CYM","KY","","136","Cayman Islands","🇰🇾",128
+51,"CENTRAL AFRICAN REPUBLIC","CAF","CF","140","CAF","CF","","140","Central African Republic","🇨🇫",129
+52,"CEUTA","","","","","EA","ES-CE","","","🇪🇦",146
+53,"MELILLA","","","","","EA","ES-ML","","","🇪🇦",146
+54,"CHAD","TCD","TD","148","TCD","TD","","148","Republic of Chad","🇹🇩",129
+55,"CHILE","CHL","CL","152","CHL","CL","","152","Republic of Chile","🇨🇱",131
+56,"CHINA","CHN","CN","156","CHN","CN","","156","People’s Republic of China","🇨🇳",132
+57,"CHRISTMAS ISLAND","CXR","CX","162","CXR","CX","","162","Territory of Christmas Island","🇨🇽",109
+58,"CLIPPERTON ISLAND","CPT","CP","905","CPT","CP","FR-CP","989","Clipperton Island","🇨🇵",146
+59,"COCOS (KEELING) ISLANDS","CCK","CC","166","CCK","CC","","166","Territory of Cocos (Keeling) Islands","🇨🇨",109
+60,"COLOMBIA","COL","CO","170","COL","CO","","170","Republic of Colombia","🇨🇴",133
+61,"COMOROS","COM","KM","174","COM","KM","","174","Union of the Comoros","🇰🇲",134
+62,"CONGO (BRAZZAVILLE)","COG","CG","178","COG","CG","","178","Republic of the Congo","🇨🇬",129
+63,"CONGO (KINSHASA)","COD","CD","180","COD","CD","","180","Democratic Republic of the Congo","🇨🇩",135
+64,"COOK ISLANDS","COK","CK","184","COK","CK","","184","Cook Islands","🇨🇰",199
+65,"CORAL SEA ISLANDS","XCS","XC","906","AUS","AU","","036","Coral Sea Islands Territory","",109
+66,"COSTA RICA","CRI","CR","188","CRI","CR","","188","Republic of Costa Rica","🇨🇷",136
+67,"CÔTE D’IVOIRE","CIV","CI","384","CIV","CI","","384","Republic of Côte d’Ivoire","🇨🇮",253
+68,"CROATIA","HRV","HR","191","HRV","HR","","191","Republic of Croatia","🇭🇷",146
+69,"CUBA","CUB","CU","192","CUB","CU","","192","Republic of Cuba","🇨🇺",137
+70,"CURAÇAO","CUW","CW","531","CUW","CW","","531","Curaçao","🇨🇼",197
+71,"CYPRUS","CYP","CY","196","CYP","CY","","196","Republic of Cyprus","🇨🇾",146
+72,"CZECHIA","CZE","CZ","203","CZE","CZ","","203","Czech Republic","🇨🇿",138
+73,"DENMARK","DNK","DK","208","DNK","DK","","208","Kingdom of Denmark","🇩🇰",139
+74,"DIEGO GARCIA","DGA","DG","908","DGA","DG","","","Diego Garcia","🇩🇬",211
+75,"DJIBOUTI","DJI","DJ","262","DJI","DJ","","262","Republic of Djibouti","🇩🇯",140
+76,"DOMINICA","DMA","DM","212","DMA","DM","","212","Commonwealth of Dominica","🇩🇲",142
+77,"DOMINICAN REPUBLIC","DOM","DO","214","DOM","DO","","214","Dominican Republic","🇩🇴",141
+78,"ECUADOR","ECU","EC","218","ECU","EC","","218","Republic of Ecuador","🇪🇨",247
+79,"EGYPT","EGY","EG","818","EGY","EG","","818","Arab Republic of Egypt","🇪🇬",143
+80,"EL SALVADOR","SLV","SV","222","SLV","SV","","222","Republic of El Salvador","🇸🇻",247
+81,"ENTITY 1","XAZ","","909","","","","","Entity 1","",NULL
+82,"ENTITY 2","XCR","","910","","","","","Entity 2","",NULL
+83,"ENTITY 3","XCY","","911","","","","","Entity 3","",NULL
+84,"ENTITY 4","XKM","","912","","","","","Entity 4","",NULL
+85,"ENTITY 5","XKN","","913","","","","","Entity 5","",NULL
+86,"ENTITY 6","AX3","A3","914","","","","","Entity 6","",NULL
+87,"EQUATORIAL GUINEA","GNQ","GQ","226","GNQ","GQ","","226","Republic of Equatorial Guinea","🇬🇶",129
+88,"ERITREA","ERI","ER","232","ERI","ER","","232","State of Eritrea","🇪🇷",144
+89,"ESTONIA","EST","EE","233","EST","EE","","233","Republic of Estonia","🇪🇪",146
+90,"ESWATINI","SWZ","SZ","748","SWZ","SZ","","748","Kingdom of Eswatini","🇸🇿",232
+91,"ETHIOPIA","ETH","ET","231","ETH","ET","","231","Federal Democratic Republic of Ethiopia","🇪🇹",145
+92,"EUROPEAN UNION","","","","","EU","","","","🇪🇺",146
+93,"EUROPA ISLAND","XEU","XE","915","ATF","TF","","260","Europa Island","",146
+94,"FALKLAND ISLANDS (ISLAS MALVINAS)","FLK","FK","238","FLK","FK","","238","Falkland Islands (Islas Malvinas)","🇫🇰",147
+95,"FAROE ISLANDS","FRO","FO","234","FRO","FO","","234","Faroe Islands","🇫🇴",139
+96,"FIJI","FJI","FJ","242","FJI","FJ","","242","Republic of Fiji","🇫🇯",148
+97,"FINLAND","FIN","FI","246","FIN","FI","","246","Republic of Finland","🇫🇮",146
+98,"FRANCE","FRA","FR","250","FRA","FR","","250","French Republic","🇫🇷",146
+99,"FRENCH GUIANA","GUF","GF","254","GUF","GF","","254","Territorial Collectivity of Guiana","🇬🇫",146
+100,"FRENCH POLYNESIA","PYF","PF","258","PYF","PF","","258","French Polynesia","🇵🇫",130
+101,"FRENCH SOUTHERN AND ANTARCTIC LANDS","ATF","TF","260","ATF","TF","","260","French Southern and Antarctic Lands","🇹🇫",146
+102,"GABON","GAB","GA","266","GAB","GA","","266","Gabonese Republic","🇬🇦",129
+103,"GAMBIA, THE","GMB","GM","270","GMB","GM","","270","Republic of The Gambia","🇬🇲",149
+104,"PALESTINIAN TERRITORIES","","","","PSE","PS","","275","State of Palestine","🇵🇸",166
+105,"GAZA STRIP","XGZ","XG","916","PSE","PS","PS-GZA","275","Gaza Strip","",166
+106,"WEST BANK","XWB","XW","934","PSE","PS","PS-WE","275","West Bank","",166
+107,"GEORGIA","GEO","GE","268","GEO","GE","","268","Georgia","🇬🇪",150
+108,"GERMANY","DEU","DE","276","DEU","DE","","276","Federal Republic of Germany","🇩🇪",146
+109,"GHANA","GHA","GH","288","GHA","GH","","288","Republic of Ghana","🇬🇭",151
+110,"GIBRALTAR","GIB","GI","292","GIB","GI","","292","Gibraltar","🇬🇮",152
+111,"GLORIOSO ISLANDS","XGL","QX","917","ATF","TF","","260","Glorioso Islands","",146
+112,"GREECE","GRC","GR","300","GRC","GR","","300","Hellenic Republic","🇬🇷",146
+113,"GREENLAND","GRL","GL","304","GRL","GL","","304","Greenland","🇬🇱",139
+114,"GRENADA","GRD","GD","308","GRD","GD","","308","Grenada","🇬🇩",142
+115,"GUADELOUPE","GLP","GP","312","GLP","GP","","312","Region of Guadeloupe","🇬🇵",146
+116,"GUAM","GUM","GU","316","GUM","GU","","316","Territory of Guam","🇬🇺",247
+117,"GUANTANAMO BAY NAVAL BASE","AX2","A2","918","","","","","Guantanamo Bay Naval Base","",247
+118,"GUATEMALA","GTM","GT","320","GTM","GT","","320","Republic of Guatemala","🇬🇹",153
+119,"GUERNSEY","GGY","GG","831","GGY","GG","","831","Bailiwick of Guernsey","🇬🇬",154
+120,"GUINEA","GIN","GN","324","GIN","GN","","324","Republic of Guinea","🇬🇳",155
+121,"GUINEA-BISSAU","GNB","GW","624","GNB","GW","","624","Republic of Guinea-Bissau","🇬🇼",253
+122,"GUYANA","GUY","GY","328","GUY","GY","","328","Co-operative Republic of Guyana","🇬🇾",156
+123,"HAITI","HTI","HT","332","HTI","HT","","332","Republic of Haiti","🇭🇹",157
+124,"HEARD ISLAND AND MCDONALD ISLANDS","HMD","HM","334","HMD","HM","","334","Territory of Heard Island and McDonald Islands","🇭🇲",109
+125,"HONDURAS","HND","HN","340","HND","HN","","340","Republic of Honduras","🇭🇳",158
+126,"HONG KONG","HKG","HK","344","HKG","HK","","344","Hong Kong Special Administrative Region","🇭🇰",159
+127,"HOWLAND ISLAND","XHO","XH","919","UMI","UM","UM-84","581","Howland Island","",247
+128,"HUNGARY","HUN","HU","348","HUN","HU","","348","Hungary","🇭🇺",160
+129,"ICELAND","ISL","IS","352","ISL","IS","","352","Republic of Iceland","🇮🇸",161
+130,"INDIA","IND","IN","356","IND","IN","","356","Republic of India","🇮🇳",162
+131,"INDONESIA","IDN","ID","360","IDN","ID","","360","Republic of Indonesia","🇮🇩",163
+132,"IRAN","IRN","IR","364","IRN","IR","","364","Islamic Republic of Iran","🇮🇷",164
+133,"IRAQ","IRQ","IQ","368","IRQ","IQ","","368","Republic of Iraq","🇮🇶",165
+134,"IRELAND","IRL","IE","372","IRL","IE","","372","Ireland","🇮🇪",146
+135,"ISLE OF MAN","IMN","IM","833","IMN","IM","","833","Isle of Man","🇮🇲",186
+136,"ISRAEL","ISR","IL","376","ISR","IL","","376","State of Israel","🇮🇱",166
+137,"ITALY","ITA","IT","380","ITA","IT","","380","Italian Republic","🇮🇹",146
+138,"JAMAICA","JAM","JM","388","JAM","JM","","388","Jamaica","🇯🇲",167
+139,"JAN MAYEN","XJM","XJ","920","SJM","SJ","NO-22","744","Jan Mayen","🇸🇯",203
+140,"SVALBARD","XSV","XR","930","SJM","SJ","NO-21","744","Svalbard","🇸🇯",203
+141,"JAPAN","JPN","JP","392","JPN","JP","","392","Japan","🇯🇵",168
+142,"JARVIS ISLAND","XJV","XQ","921","UMI","UM","UM-86","581","Jarvis Island","",247
+143,"JERSEY","JEY","JE","832","JEY","JE","","832","Bailiwick of Jersey","🇯🇪",169
+144,"JOHNSTON ATOLL","XJA","XU","922","UMI","UM","UM-67","581","Johnston Atoll","",247
+145,"JORDAN","JOR","JO","400","JOR","JO","","400","Hashemite Kingdom of Jordan","🇯🇴",170
+146,"JUAN DE NOVA ISLAND","XJN","QU","923","ATF","TF","","260","Juan de Nova Island","",146
+147,"KAZAKHSTAN","KAZ","KZ","398","KAZ","KZ","","398","Republic of Kazakhstan","🇰🇿",171
+148,"KENYA","KEN","KE","404","KEN","KE","","404","Republic of Kenya","🇰🇪",172
+149,"KINGMAN REEF","XKR","XM","924","UMI","UM","UM-89","581","Kingman Reef","",247
+150,"KIRIBATI","KIR","KI","296","KIR","KI","","296","Republic of Kiribati","🇰🇮",109
+151,"KOREA, NORTH","PRK","KP","408","PRK","KP","","408","Democratic People’s Republic of Korea","🇰🇵",202
+152,"KOREA, SOUTH","KOR","KR","410","KOR","KR","","410","Republic of Korea","🇰🇷",227
+153,"KOSOVO","XKS","XK","901","XKS","XK","","","Republic of Kosovo","🇽🇰",146
+154,"KUWAIT","KWT","KW","414","KWT","KW","","414","State of Kuwait","🇰🇼",173
+155,"KYRGYZSTAN","KGZ","KG","417","KGZ","KG","","417","Kyrgyz Republic","🇰🇬",174
+156,"LAOS","LAO","LA","418","LAO","LA","","418","Lao People’s Democratic Republic","🇱🇦",175
+157,"LATVIA","LVA","LV","428","LVA","LV","","428","Republic of Latvia","🇱🇻",146
+158,"LEBANON","LBN","LB","422","LBN","LB","","422","Lebanese Republic","🇱🇧",176
+159,"LESOTHO","LSO","LS","426","LSO","LS","","426","Kingdom of Lesotho","🇱🇸",177
+160,"LIBERIA","LBR","LR","430","LBR","LR","","430","Republic of Liberia","🇱🇷",178
+161,"LIBYA","LBY","LY","434","LBY","LY","","434","State of Libya","🇱🇾",179
+162,"LIECHTENSTEIN","LIE","LI","438","LIE","LI","","438","Principality of Liechtenstein","🇱🇮",234
+163,"LITHUANIA","LTU","LT","440","LTU","LT","","440","Republic of Lithuania","🇱🇹",146
+164,"LUXEMBOURG","LUX","LU","442","LUX","LU","","442","Grand Duchy of Luxembourg","🇱🇺",146
+165,"MACAU","MAC","MO","446","MAC","MO","","446","Macau Special Administrative Region","🇲🇴",180
+166,"MADAGASCAR","MDG","MG","450","MDG","MG","","450","Republic of Madagascar","🇲🇬",182
+167,"MALAWI","MWI","MW","454","MWI","MW","","454","Republic of Malawi","🇲🇼",183
+168,"MALAYSIA","MYS","MY","458","MYS","MY","","458","Malaysia","🇲🇾",184
+169,"MALDIVES","MDV","MV","462","MDV","MV","","462","Republic of Maldives","🇲🇻",185
+170,"MALI","MLI","ML","466","MLI","ML","","466","Republic of Mali","🇲🇱",253
+171,"MALTA","MLT","MT","470","MLT","MT","","470","Republic of Malta","🇲🇹",146
+172,"MARSHALL ISLANDS","MHL","MH","584","MHL","MH","","584","Republic of the Marshall Islands","🇲🇭",247
+173,"MARTINIQUE","MTQ","MQ","474","MTQ","MQ","","474","Territorial Collectivity of Martinique","🇲🇶",146
+174,"MAURITANIA","MRT","MR","478","MRT","MR","","478","Islamic Republic of Mauritania","🇲🇷",187
+175,"MAURITIUS","MUS","MU","480","MUS","MU","","480","Republic of Mauritius","🇲🇺",188
+176,"MAYOTTE","MYT","YT","175","MYT","YT","","175","Department of Mayotte","🇾🇹",146
+177,"MEXICO","MEX","MX","484","MEX","MX","","484","United Mexican States","🇲🇽",189
+178,"MICRONESIA, FEDERATED STATES OF","FSM","FM","583","FSM","FM","","583","Federated States of Micronesia","🇫🇲",247
+179,"MIDWAY ISLANDS","XMW","QM","925","UMI","UM","UM-71","581","Midway Islands","",247
+180,"MOLDOVA","MDA","MD","498","MDA","MD","","498","Republic of Moldova","🇲🇩",190
+181,"MONACO","MCO","MC","492","MCO","MC","","492","Principality of Monaco","🇲🇨",146
+182,"MONGOLIA","MNG","MN","496","MNG","MN","","496","Mongolia","🇲🇳",191
+183,"MONTENEGRO","MNE","ME","499","MNE","ME","","499","Montenegro","🇲🇪",146
+184,"MONTSERRAT","MSR","MS","500","MSR","MS","","500","Montserrat","🇲🇸",142
+185,"MOROCCO","MAR","MA","504","MAR","MA","","504","Kingdom of Morocco","🇲🇦",192
+186,"MOZAMBIQUE","MOZ","MZ","508","MOZ","MZ","","508","Republic of Mozambique","🇲🇿",193
+187,"NAMIBIA","NAM","NA","516","NAM","NA","","516","Republic of Namibia","🇳🇦",195
+188,"NAURU","NRU","NR","520","NRU","NR","","520","Republic of Nauru","🇳🇷",109
+189,"NAVASSA ISLAND","XNV","XV","926","UMI","UM","UM-76","581","Navassa Island","",247
+190,"NEPAL","NPL","NP","524","NPL","NP","","524","Federal Democratic Republic of Nepal","🇳🇵",196
+191,"NETHERLANDS","NLD","NL","528","NLD","NL","","528","Kingdom of the Netherlands","🇳🇱",146
+192,"NEW CALEDONIA","NCL","NC","540","NCL","NC","","540","New Caledonia","🇳🇨",130
+193,"NEW ZEALAND","NZL","NZ","554","NZL","NZ","","554","New Zealand","🇳🇿",199
+194,"NICARAGUA","NIC","NI","558","NIC","NI","","558","Republic of Nicaragua","🇳🇮",200
+195,"NIGER","NER","NE","562","NER","NE","","562","Republic of Niger","🇳🇪",253
+196,"NIGERIA","NGA","NG","566","NGA","NG","","566","Federal Republic of Nigeria","🇳🇬",201
+197,"NIUE","NIU","NU","570","NIU","NU","","570","Niue","🇳🇺",199
+198,"NORFOLK ISLAND","NFK","NF","574","NFK","NF","","574","Territory of Norfolk Island","🇳🇫",109
+199,"NORTH MACEDONIA","MKD","MK","807","MKD","MK","","807","Republic of North Macedonia","🇲🇰",181
+200,"NORTHERN MARIANA ISLANDS","MNP","MP","580","MNP","MP","","580","Commonwealth of the Northern Mariana Islands","🇲🇵",247
+201,"NORWAY","NOR","NO","578","NOR","NO","","578","Kingdom of Norway","🇳🇴",203
+202,"OMAN","OMN","OM","512","OMN","OM","","512","Sultanate of Oman","🇴🇲",204
+203,"PAKISTAN","PAK","PK","586","PAK","PK","","586","Islamic Republic of Pakistan","🇵🇰",205
+204,"PALAU","PLW","PW","585","PLW","PW","","585","Republic of Palau","🇵🇼",247
+205,"PALMYRA ATOLL","XPL","XL","927","UMI","UM","US-UM","581","Palmyra Atoll","",247
+206,"PANAMA","PAN","PA","591","PAN","PA","","591","Republic of Panama","🇵🇦",247
+207,"PAPUA NEW GUINEA","PNG","PG","598","PNG","PG","","598","Independent State of Papua New Guinea","🇵🇬",206
+208,"PARACEL ISLANDS","XPR","XP","928","","","","","Paracel Islands","",132
+209,"PARAGUAY","PRY","PY","600","PRY","PY","","600","Republic of Paraguay","🇵🇾",207
+210,"PERU","PER","PE","604","PER","PE","","604","Republic of Peru","🇵🇪",208
+211,"PHILIPPINES","PHL","PH","608","PHL","PH","","608","Republic of the Philippines","🇵🇭",209
+212,"PITCAIRN ISLANDS","PCN","PN","612","PCN","PN","","612","Pitcairn, Henderson, Ducie, and Oeno Islands","🇵🇳",199
+213,"POLAND","POL","PL","616","POL","PL","","616","Republic of Poland","🇵🇱",210
+214,"PORTUGAL","PRT","PT","620","PRT","PT","","620","Portuguese Republic","🇵🇹",146
+215,"PUERTO RICO","PRI","PR","630","PRI","PR","","630","Commonwealth of Puerto Rico","🇵🇷",247
+216,"QATAR","QAT","QA","634","QAT","QA","","634","State of Qatar","🇶🇦",212
+217,"REUNION","REU","RE","638","REU","RE","","638","Region of Reunion","🇷🇪",146
+218,"ROMANIA","ROU","RO","642","ROU","RO","","642","Romania","🇷🇴",213
+219,"RUSSIA","RUS","RU","643","RUS","RU","","643","Russian Federation","🇷🇺",214
+220,"RWANDA","RWA","RW","646","RWA","RW","","646","Republic of Rwanda","🇷🇼",215
+221,"SAINT BARTHELEMY","BLM","BL","652","BLM","BL","","652","Saint Barthelemy","🇧🇱",146
+222,"SAINT HELENA","SHN","SH","654","SHN","SH","","654","Saint Helena, Ascension, and Tristan da Cunha","🇸🇭",216
+223,"ASCENSION ISLAND","SHN","SH","654","ASC","AC","SH-AC","654","","🇦🇨",216
+224,"TRISTAN DA CUNHA","SHN","SH","654","TAA","TA","SH-TA","654","","🇹🇦",211
+225,"SAINT KITTS AND NEVIS","KNA","KN","659","KNA","KN","","659","Federation of Saint Kitts and Nevis","🇰🇳",142
+226,"SAINT LUCIA","LCA","LC","662","LCA","LC","","662","Saint Lucia","🇱🇨",142
+227,"SAINT MARTIN","MAF","MF","663","MAF","MF","","663","Saint Martin","🇲🇫",146
+228,"SAINT PIERRE AND MIQUELON","SPM","PM","666","SPM","PM","","666","Territorial Collectivity of Saint Pierre and Miquelon","🇵🇲",146
+229,"SAINT VINCENT AND THE GRENADINES","VCT","VC","670","VCT","VC","","670","Saint Vincent and the Grenadines","🇻🇨",142
+230,"SAMOA","WSM","WS","882","WSM","WS","","882","Independent State of Samoa","🇼🇸",217
+231,"SAN MARINO","SMR","SM","674","SMR","SM","","674","Republic of San Marino","🇸🇲",146
+232,"SAO TOME AND PRINCIPE","STP","ST","678","STP","ST","","678","Democratic Republic of Sao Tome and Principe","🇸🇹",218
+233,"SAUDI ARABIA","SAU","SA","682","SAU","SA","","682","Kingdom of Saudi Arabia","🇸🇦",219
+234,"SENEGAL","SEN","SN","686","SEN","SN","","686","Republic of Senegal","🇸🇳",253
+235,"SERBIA","SRB","RS","688","SRB","RS","","688","Republic of Serbia","🇷🇸",220
+236,"SEYCHELLES","SYC","SC","690","SYC","SC","","690","Republic of Seychelles","🇸🇨",221
+237,"SIERRA LEONE","SLE","SL","694","SLE","SL","","694","Republic of Sierra Leone","🇸🇱",222
+238,"SINGAPORE","SGP","SG","702","SGP","SG","","702","Republic of Singapore","🇸🇬",223
+239,"SINT MAARTEN","SXM","SX","534","SXM","SX","","534","Sint Maarten","🇸🇽",197
+240,"SLOVAKIA","SVK","SK","703","SVK","SK","","703","Slovak Republic","🇸🇰",146
+241,"SLOVENIA","SVN","SI","705","SVN","SI","","705","Republic of Slovenia","🇸🇮",146
+242,"SOLOMON ISLANDS","SLB","SB","090","SLB","SB","","090","Solomon Islands","🇸🇧",224
+243,"SOMALIA","SOM","SO","706","SOM","SO","","706","Federal Republic of Somalia","🇸🇴",225
+244,"SOUTH AFRICA","ZAF","ZA","710","ZAF","ZA","","710","Republic of South Africa","🇿🇦",226
+245,"SOUTH GEORGIA AND SOUTH SANDWICH ISLANDS","SGS","GS","239","SGS","GS","","239","South Georgia and the South Sandwich Islands","🇬🇸",211
+246,"SOUTH SUDAN","SSD","SS","728","SSD","SS","","728","Republic of South Sudan","🇸🇸",228
+247,"SPAIN","ESP","ES","724","ESP","ES","","724","Kingdom of Spain","🇪🇸",146
+248,"SPRATLY ISLANDS","XSP","XS","929","","","","","Spratly Islands","",132
+249,"SRI LANKA","LKA","LK","144","LKA","LK","","144","Democratic Socialist Republic of Sri Lanka","🇱🇰",229
+250,"SUDAN","SDN","SD","729","SDN","SD","","736","Republic of the Sudan","🇸🇩",230
+251,"SURINAME","SUR","SR","740","SUR","SR","","740","Republic of Suriname","🇸🇷",231
+252,"SWEDEN","SWE","SE","752","SWE","SE","","752","Kingdom of Sweden","🇸🇪",233
+253,"SWITZERLAND","CHE","CH","756","CHE","CH","","756","Swiss Confederation","🇨🇭",234
+254,"SYRIA","SYR","SY","760","SYR","SY","","760","Syrian Arab Republic","🇸🇾",235
+255,"TAIWAN","TWN","TW","158","TWN","TW","","158","Republic of China","🇹🇼",198
+256,"TAJIKISTAN","TJK","TJ","762","TJK","TJ","","762","Republic of Tajikistan","🇹🇯",236
+257,"TANZANIA","TZA","TZ","834","TZA","TZ","","834","United Republic of Tanzania","🇹🇿",237
+258,"THAILAND","THA","TH","764","THA","TH","","764","Kingdom of Thailand","🇹🇭",238
+259,"TIMOR-LESTE","TLS","TL","626","TLS","TL","","626","Democratic Republic of Timor-Leste","🇹🇱",247
+260,"TOGO","TGO","TG","768","TGO","TG","","768","Togolese Republic","🇹🇬",253
+261,"TOKELAU","TKL","TK","772","TKL","TK","","772","Tokelau","🇹🇰",199
+262,"TONGA","TON","TO","776","TON","TO","","776","Kingdom of Tonga","🇹🇴",239
+263,"TRINIDAD AND TOBAGO","TTO","TT","780","TTO","TT","","780","Republic of Trinidad and Tobago","🇹🇹",240
+264,"TROMELIN ISLAND","XTR","XT","931","ATF","TF","","260","Tromelin Island","",146
+265,"TUNISIA","TUN","TN","788","TUN","TN","","788","Republic of Tunisia","🇹🇳",241
+266,"TURKEY","TUR","TR","792","TUR","TR","","792","Republic of Turkey","🇹🇷",242
+267,"TURKMENISTAN","TKM","TM","795","TKM","TM","","795","Turkmenistan","🇹🇲",243
+268,"TURKS AND CAICOS ISLANDS","TCA","TC","796","TCA","TC","","796","Turks and Caicos Islands","🇹🇨",247
+269,"TUVALU","TUV","TV","798","TUV","TV","","798","Tuvalu","🇹🇻",109
+270,"U.S. MINOR OUTLYING ISLANDS","","","","UMI","UM","","581","United States Minor Outlying Islands","🇺🇲",247
+271,"UGANDA","UGA","UG","800","UGA","UG","","800","Republic of Uganda","🇺🇬",245
+272,"UKRAINE","UKR","UA","804","UKR","UA","","804","Ukraine","🇺🇦",246
+273,"UNITED ARAB EMIRATES","ARE","AE","784","ARE","AE","","784","United Arab Emirates","🇦🇪",244
+274,"UNITED KINGDOM","GBR","GB","826","GBR","GB","","826","United Kingdom of Great Britain and Northern Ireland","🇬🇧",211
+275,"UNITED NATIONS","","","","","UN","","","","🇺🇳",NULL
+276,"UNITED STATES","USA","US","840","USA","US","","840","United States of America","🇺🇸",247
+277,"UNKNOWN","AX1","A1","932","","","","","Unknown","",NULL
+278,"URUGUAY","URY","UY","858","URY","UY","","858","Oriental Republic of Uruguay","🇺🇾",248
+279,"UZBEKISTAN","UZB","UZ","860","UZB","UZ","","860","Republic of Uzbekistan","🇺🇿",249
+280,"VANUATU","VUT","VU","548","VUT","VU","","548","Republic of Vanuatu","🇻🇺",250
+281,"VATICAN CITY","VAT","VA","336","VAT","VA","","336","State of the Vatican City","🇻🇦",146
+282,"VENEZUELA","VEN","VE","862","VEN","VE","","862","Bolivarian Republic of Venezuela","🇻🇪",251
+283,"VIETNAM","VNM","VN","704","VNM","VN","","704","Socialist Republic of Vietnam","🇻🇳",252
+284,"VIRGIN ISLANDS, BRITISH","VGB","VG","092","VGB","VG","","092","British Virgin Islands","🇻🇬",247
+285,"VIRGIN ISLANDS, U.S.","VIR","VI","850","VIR","VI","","850","United States Virgin Islands","🇻🇮",247
+286,"WAKE ISLAND","XWK","QW","933","UMI","UM","UM-79","581","Wake Island","🏴󠁵󠁭󠀷󠀹󠁿",247
+287,"WALLIS AND FUTUNA","WLF","WF","876","WLF","WF","","876","Wallis and Futuna","🇼🇫",130
+288,"WESTERN SAHARA","ESH","EH","732","ESH","EH","","732","Western Sahara","🇪🇭",192
+289,"YEMEN","YEM","YE","887","YEM","YE","","887","Republic of Yemen","🇾🇪",254
+290,"ZAMBIA","ZMB","ZM","894","ZMB","ZM","","894","Republic of Zambia","🇿🇲",255
+291,"ZIMBABWE","ZWE","ZW","716","ZWE","ZW","","716","Republic of Zimbabwe","🇿🇼",256

@@ -1,0 +1,6 @@
+.env
+data/*
+!data/.gitkeep
+logs/
+storage/
+__pycache__/

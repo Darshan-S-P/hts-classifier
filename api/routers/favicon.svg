@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- the doors of a container: lock bars and handle make an H -->
+  <rect width="32" height="32" rx="5" fill="#06303a"/>
+  <rect x="3" y="3" width="26" height="26" rx="1.5" fill="#ffd02e"/>
+  <path d="M16 3v9M16 20v9" stroke="#d9a900" stroke-width="1.5"/>
+  <path d="M10 5.5v21M22 5.5v21M10 16h12" stroke="#06303a" stroke-width="4.5"/>
+</svg>

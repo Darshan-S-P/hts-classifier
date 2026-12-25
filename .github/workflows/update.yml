@@ -1,0 +1,26 @@
+name: Update from USITC
+on:
+  workflow_dispatch:
+    inputs:
+      reload:
+        description: Load the current release again from scratch
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: database
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m api.services.schedule_update ${{ inputs.reload && '--reload' || '' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

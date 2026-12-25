@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTS schedule versions</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar"><div>
+  <h1>HTS code and duty</h1>
+  <nav><a href="/#tool">Classify an item</a><a href="/api/hts/update" aria-current="page">Schedule versions</a></nav>
+</div></header>
+<main>
+<div class="intro">
+  <div>
+    <h2 class="headline">Schedule versions</h2>
+    <p class="soft">An update loads the current USITC schedule and notes as a draft. Users see nothing new until you make it live here.</p>
+    <p class="soft" id="how" hidden>On the GitHub page that opens, press <b>Run workflow</b>. Come back when it has finished: the new version is listed below.</p>
+  </div>
+  <a class="button" id="workflow" target="_blank" rel="noopener" hidden>Update from USITC</a>
+</div>
+<div id="versions"></div>
+</main>
+<p id="message" class="toast" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+// Built on opening: a list can hold thousands of lines. What is open stays open after a save.
+const opened = new Set();
+const fold = (key, title, cls, build) => {
+  const d = el('details'), fill = () => { if (d.childElementCount === 1) d.append(...build()); };
+  d.append(el('summary', title, cls));
+  if (opened.has(key)) { d.open = true; fill(); }
+  d.addEventListener('toggle', () => { opened[d.open ? 'add' : 'delete'](key); if (d.open) fill(); });
+  return d;
+};
+const list = (id, title, items, cls) => items.length
+  ? fold(id + title, title, cls, () => { const ul = el('ul'); items.forEach(i => ul.append(el('li', i))); return [ul]; })
+  : el('p', title, cls || 'soft');
+const say = (text, cls = '') => { $('message').textContent = text; $('message').className = 'toast ' + cls; };
+
+async function send(path, method, question, body) {
+  if (!confirm(question)) return;
+  say('Working…');
+  let error = '';
+  try {
+    const r = await fetch('/api/hts/update' + path, { method, headers: { 'X-HTS-Update': '1', ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+    if (!r.ok) { const d = (await r.json()).detail; error = typeof d === 'string' ? d : 'Check the name and the codes: digits only, separated by commas.'; }
+  } catch { error = 'The service did not answer.'; }
+  if (error) return say(error, 'FAIL');  // the page stays, with what was typed
+  if (await refresh()) say('Done.');
+}
+
+const KINDS = { country: 'Duty on a country: add it', section_232: 'Section 232: by its conditions', not_calculated: 'Other duty: warn, not calculated', ended: 'Ended: ignore' };
+
+const todo = p => p.problem || p.rules.some(r => r.needs === null);
+
+function program(p) {
+  const f = el('form'), row = el('div', null, 'fields'), body = el('div', null, 'body');
+  const field = (label, input) => { const l = el('label', label); l.append(input); row.append(l); return input; };
+  if (p.problem) f.append(el('p', `${p.name || 'This rule'} ${p.problem}`, 'FAIL'));
+  if (p.note) f.append(el('p', `Note ${p.note}: ${p.headings.length} headings from ${p.headings[0]} (${p.rates.join(', ')}), ${p.codes.toLocaleString()} product codes`));
+  f.append(el('p', p.opening.slice(0, 350), 'soft small'));
+  const kind = field('What it is', el('select'));
+  kind.required = true;
+  kind.append(new Option('Choose…', ''), ...Object.entries(KINDS).map(([k, t]) => new Option(t, k)));
+  kind.value = p.kind || '';
+  const name = field('Name', el('input'));
+  name.required = true; name.maxLength = 80; name.value = p.name || '';
+  const certain = field('Codes where Section 232 always applies', el('input'));
+  certain.value = (p.certain || []).join(', '); certain.placeholder = '72, 73';
+  const show = () => { certain.parentElement.hidden = kind.value !== 'section_232'; };
+  kind.onchange = show; show();
+  row.append(el('button', 'Save'));
+  f.append(row);
+  f.onsubmit = e => {
+    e.preventDefault();
+    send('/programs', 'POST', 'Save this? It counts at once, also in the version in use.', { wording: p.wording, kind: kind.value, name: name.value,
+      certain: kind.value === 'section_232' ? certain.value.split(/[\s,]+/).filter(Boolean) : [] });
+  };
+  body.append(f);
+  if (p.rules.length) {
+    const box = el('div');
+    box.append(el('h3', `When each of its ${p.rules.length} headings applies`), ...p.rules.map(rule));
+    body.append(box);
+  }
+  return body;
+}
+
+const rate = ([how, n]) => how === 'add' ? `+ ${n}%` : how === 'at_least' ? `at least ${n}% in total` : n;
+
+function rule(r) {
+  const f = el('form', null, 'rule'), row = el('div', null, 'fields'), l = el('label', 'What the goods must be'), needs = el('input'), u = el('label', null, 'check'), usual = el('input');
+  f.append(el('p', `${r.code} (${rate(r.general)}): ${r.description.slice(0, 300)}`, r.needs === null ? 'FAIL small' : 'soft small'));
+  needs.required = true; needs.maxLength = 300; needs.value = r.needs || ''; l.append(needs);
+  usual.type = 'checkbox'; usual.checked = r.usual; u.append(usual, 'Normal rate, nothing special to claim');
+  row.append(l, el('button', 'Save')); f.append(row, u);
+  f.onsubmit = e => {
+    e.preventDefault();
+    send('/headings', 'POST', 'Save this? It counts at once, also in the version in use.', { wording: r.wording, needs: needs.value, usual: usual.checked });
+  };
+  return f;
+}
+
+function programs(v) {
+  const open = v.programs.filter(todo), rest = v.programs.filter(p => !todo(p)), out = [];
+  const group = (title, cls, items) => {
+    const g = el('div', null, 'duties');
+    g.append(el('h3', title, cls), ...items.map(p => fold(v.id + p.wording, `${p.name || 'New extra duty'}${p.kind ? ` (${KINDS[p.kind]})` : ''}${p.rules.length ? `, ${p.rules.length} conditions` : ''}`, '', () => [program(p)])));
+    return g;
+  };
+  if (open.length) out.push(group(`${open.length} extra ${open.length === 1 ? 'duty' : 'duties'} to decide before this version can go live`, 'FAIL', open));
+  if (rest.length) out.push(fold(v.id + 'decided', `${rest.length} extra duties already decided`, '', () => [group('Open one to check or change it', 'soft', rest)]));
+  return out;
+}
+
+function version(v) {
+  const s = el('section', null, 'window version'), cap = el('div', null, 'cap'), into = el('div', null, 'in'), c = v.changes, head = el('div', null, 'head'), row = el('div', null, 'row'), title = el('div'), h = el('h2', v.release);
+  h.append(el('span', { live: 'Live', draft: 'Draft', archived: 'Archived' }[v.status] || v.status, `chip ${v.status}`));
+  cap.append(h);
+  title.append(el('p', `In force since ${v.effective}. Loaded ${v.loaded.replace('T', ' ')} UTC.`, 'soft'),
+    el('p', `${v.codes.toLocaleString()} codes, ${v.notes.toLocaleString()} note pieces, ${v.summaries.toLocaleString()} with a summary.`, 'soft'));
+  const card = (...content) => { const p = el('div', null, 'panel'); p.append(...content); into.append(p); };
+  head.append(title, row);
+  card(head);
+  const failed = v.checks.some(k => k.result === 'FAIL');
+  if (v.status !== 'live') {
+    const go = el('button', v.status === 'draft' ? 'Make live' : 'Make live again', v.status === 'draft' ? 'main' : '');
+    go.disabled = failed || v.open.length > 0;
+    go.onclick = () => send(`/${v.id}/activate`, 'POST', `Make ${v.release} live for all users?`);
+    row.append(go);
+    if (go.disabled) title.append(el('p', failed ? 'It cannot go live: a check below failed.' : 'It cannot go live until every extra duty below is decided.', 'FAIL'));
+  }
+  if (v.status === 'draft') {
+    const drop = el('button', 'Delete draft');
+    drop.onclick = () => send(`/${v.id}`, 'DELETE', `Delete the draft of ${v.release}, loaded ${v.loaded.replace('T', ' ')}?`);
+    row.append(drop);
+  }
+  const checks = el('div'), changes = el('div', null, 'changes'), compared = el('div');
+  checks.append(el('h3', `${v.checks.filter(k => k.result === 'PASS').length} of ${v.checks.length} checks passed`));
+  v.checks.forEach(k => { if (k.result !== 'PASS') checks.append(list(v.id, `${k.result === 'FAIL' ? 'Failed' : 'Please review'}: ${k.text}`, k.details, k.result)); });
+  const n = (a, one, many) => list(v.id, `${a.length.toLocaleString()} ${a.length === 1 ? one : many}`, a);
+  changes.append(n(c.added, 'new code', 'new codes'), n(c.removed, 'retired code', 'retired codes'), n(c.rates, 'changed rate', 'changed rates'),
+    n(c.wording, 'changed description', 'changed descriptions'), n(c.chapter_99_duties, 'origin with changed extra duties', 'origins with changed extra duties'),
+    n(c.product_lists, 'changed product list', 'changed product lists'));
+  if (c.notes) changes.append(n(c.notes.added, 'new or changed note', 'new or changed notes'), n(c.notes.removed, 'removed or replaced note', 'removed or replaced notes'));
+  compared.append(el('h3', 'Changes against the version in use when it was loaded'), changes);
+  if (!c.notes) compared.append(el('p', 'First version with notes, so there is nothing to compare them with.', 'soft'));
+  card(checks);
+  card(compared);
+  if (v.status !== 'archived') programs(v).forEach(p => card(p));
+  s.append(cap, into);
+  return s;
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/api/hts/update/status');
+    if (!r.ok) throw 0;
+    const data = await r.json();
+    if (data.workflow) { $('workflow').href = data.workflow; $('workflow').hidden = $('how').hidden = false; }
+    const y = scrollY;
+    $('versions').replaceChildren(...data.versions.map(version));
+    if (!data.versions.length) $('versions').append(el('p', 'No version is loaded yet. Start with Update from USITC.', 'panel'));
+    scrollTo(0, y);
+    return true;
+  } catch { say('The service did not answer. Reload the page.', 'FAIL'); }
+}
+refresh();
+</script>
+</body>
+</html>
